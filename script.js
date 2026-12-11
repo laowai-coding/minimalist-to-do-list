@@ -4,11 +4,11 @@ const clearBtn = document.getElementById('clear-btn');
 
 const container = document.getElementById('container');
 const ul = document.createElement('ul');
-ul.className = 'taskList';
+ul.id = 'task-list';
 ul.setAttribute('style', 'max-height: 279px; overflow: scroll');
 container.appendChild(ul);
 
-function onClick() {
+function addTask() {
   let input = document.getElementById('input-box');
 
   if (input.value === '') {
@@ -27,19 +27,33 @@ function onClick() {
     ul.appendChild(li);
 
     input.value = '';
+    saveData();
+  }
+}
+
+function saveData() {
+  const taskList = document.getElementById('task-list');
+  localStorage.setItem('data', taskList.innerHTML);
+}
+
+function displayData() {
+  const taskList = document.getElementById('task-list');
+  if (localStorage.getItem('data') !== "") {
+    taskList.innerHTML = localStorage.getItem('data');
+    clearBtn.classList.remove('hidden');
   }
 }
 
 // event listeners
-addBtn.addEventListener('click', onClick);
+addBtn.addEventListener('click', addTask);
 
 inputBar.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
-    onClick();
+    addTask();
   }
 });
 
-document.querySelector('.taskList').addEventListener('click', (e) => {
+document.getElementById('task-list').addEventListener('click', (e) => {
   if (e.target.tagName === 'LI') {
     e.target.classList.toggle('checked');
   } else if (e.target.tagName === 'BUTTON') {
@@ -48,10 +62,14 @@ document.querySelector('.taskList').addEventListener('click', (e) => {
       clearBtn.classList.add('hidden');
     }
   }
+  saveData();
 });
 
 clearBtn.addEventListener('click', () => {
   document.querySelectorAll('li').forEach(item => item.remove());
   clearBtn.classList.add('hidden');
+  saveData();
 });
+
+displayData();
 

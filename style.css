@@ -90,8 +90,6 @@ li {
 li:hover {
     cursor: default;
     text-decoration: line-through;
-    transition-timing-function: ease-out;
-    transition-duration: 2s;
 }
 
 .checked {
