@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: white;
+}
+
+body {
+    background: linear-gradient(to right, rgb(28, 57, 31), rgb(46, 85, 46));
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+#container {
+    border: none;
+    border-radius: 20px;
+    padding: 10px;
+    margin: auto;
+    max-height: 500px;
+    width: 600px;
+}
+
+h1 {
+    margin: 20px 0;
+    font-size: 300%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.wrapper {
+    width: auto;
+    max-width: 100%;
+    position: relative;
+    height: 45px;
+    margin-bottom: 20px;
+}
+
+#input-box {
+    height: 45px;
+    color: black;
+    padding: 6px;
+    border: none;
+    border-radius: 0;
+    width: 100%;
+    outline: none;
+    font-size: 1.4rem;
+    box-sizing: border-box;
+}
+
+#input-box:hover {
+    box-shadow: 0 0 6px 3px #000;
+    transition-timing-function: ease-out;
+    transition-duration: 0.15s;
+}
+
+#add-btn {
+    aspect-ratio: 1;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: white;
+    color: rgb(2, 80, 2);
+    border: none;
+    font-weight: 900;
+    font-size: 1.6rem;
+}
+
+#add-btn:hover {
+    transition-timing-function: ease-out;
+    transition-duration: 0.15s;
+    background-color: rgb(2, 80, 2);
+    color: white;
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+li {
+    line-height: 2;
+    font-size: 1.4rem;
+    list-style: disc inside;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+li:hover {
+    cursor: default;
+    text-decoration: line-through;
+    transition-timing-function: ease-out;
+    transition-duration: 2s;
+}
+
+.checked {
+    text-decoration: line-through;
+}
+
+#clear-btn {
+    border: 1px solid;
+    height: 45px;
+    width: 90px;
+    background-color: transparent;
+    color: white;
+    border-color: white;
+    font-size: 1.2rem;
+}
+
+#clear-btn:hover {
+    background-color: white;
+    color: rgb(2, 80, 2);
+    transition-timing-function: ease-out;
+    transition-duration: 0.5s;
+}
+
+span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+li span {
+    display: inline-block;
+}
+
+li span button {
+    aspect-ratio: 1;
+    height: 45px;
+    background-color: transparent;
+    color: white;
+    border: none;
+    font-weight: 900;
+    font-size: 1.6rem;
+    text-align: center;
+}
+
+li:has(button:hover) {
+    text-decoration-line: none;
+}
+
+.hidden {
+    display: none;
+}
