@@ -1,1 +1,4 @@
 Minimalist to-do list in JavaScript. No distractions. Easy to use.
+
+<img width="1086" height="641" alt="image" src="https://github.com/user-attachments/assets/7c9382c2-8541-417e-af50-b9b9b495f816" />
+
