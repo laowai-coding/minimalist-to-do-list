@@ -8,6 +8,7 @@ ul.id = 'task-list';
 ul.setAttribute('style', 'max-height: 279px; overflow: scroll');
 container.appendChild(ul);
 
+//functions
 function addTask() {
   let input = document.getElementById('input-box');
 
@@ -29,6 +30,10 @@ function addTask() {
     input.value = '';
     saveData();
   }
+}
+
+function saveStyle() {
+  localStorage.setItem('style', document.body.style.getPropertyValue('background'));
 }
 
 function saveData() {
@@ -71,5 +76,21 @@ clearBtn.addEventListener('click', () => {
   saveData();
 });
 
+document.querySelector('h1').addEventListener('click', (e) => {
+  if (e.target.tagName === 'H1') {
+    if (document.body.style.background !== 'linear-gradient(to right, rgb(28, 37, 57), rgb(46, 66, 85))') {
+      document.body.style.background = 'linear-gradient(to right, rgb(28, 37, 57), rgb(46, 66, 85))';
+    } else {
+      document.body.style.background = 'linear-gradient(to right, rgb(28, 57, 31), rgb(46, 85, 36))';
+    }
+    saveStyle();
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.body.style.background = localStorage.getItem('style')
+})
+
+// reload saved data on refresh
 displayData();
 
